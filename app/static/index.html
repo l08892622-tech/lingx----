@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灵犀智服 - 智能工单客服问答系统</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12a2 2 0 0 1 1.6.8l1.2 1.7h2.7A2.5 2.5 0 0 1 20 8v8.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-11Z"/><path d="M7 8h7M7 12h7M7 16h4"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">灵犀智服</div>
+          <div class="brand-sub">智能工单客服平台</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard" data-roles="agent,admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>工作台</span>
+        </button>
+        <button class="nav-item" data-view="analyze" data-roles="admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          <span>工单分析</span>
+        </button>
+        <button class="nav-item" data-view="handling" data-roles="agent,admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z"/></svg>
+          <span>工单处理</span>
+        </button>
+        <button class="nav-item" data-view="qa" data-roles="customer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg>
+          <span>智能问答</span>
+        </button>
+        <button class="nav-item" data-view="customer-submit" data-roles="customer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z"/></svg>
+          <span>提交工单</span>
+        </button>
+        <button class="nav-item" data-view="customer-tickets" data-roles="customer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M8 7h8M8 12h8M8 17h4"/></svg>
+          <span>我的工单</span>
+        </button>
+        <button class="nav-item" data-view="manage" data-roles="admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/><path d="M4 11.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></svg>
+          <span>数据与模型</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <span>服务运行中</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="菜单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title" id="topbarTitle">工作台</div>
+        <div class="topbar-right">
+          <span class="topbar-pill" id="userName">未登录</span>
+          <button class="text-button" id="logoutBtn">退出登录</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="scope-banner" id="dashboardScope"></div>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="chart-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>工单分类分布</h3>
+              <span class="panel-hint">类别占比</span>
+            </div>
+            <div class="chart-box"><canvas id="categoryPie"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>近 30 天工单趋势</h3>
+              <span class="panel-hint">按日期</span>
+            </div>
+            <div class="chart-box"><canvas id="trendLine"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>来源渠道分布</h3>
+              <span class="panel-hint">工单来源</span>
+            </div>
+            <div class="chart-box"><canvas id="sourceBar"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>高频关键词</h3>
+              <span class="panel-hint">文本特征</span>
+            </div>
+            <div class="chart-box"><canvas id="keywordBar"></canvas></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>客服绩效</h3>
+            <span class="panel-hint" id="perfSummary"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>客服</th><th>处理工单</th><th>已解决</th><th>处理中</th><th>平均满意度</th></tr></thead>
+              <tbody id="perfTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>最新工单</h3>
+            <button class="text-button" data-goto="analyze">去分析</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>编号</th><th>工单内容</th><th>类别</th><th>情感</th><th>来源</th><th>状态</th></tr></thead>
+              <tbody id="recentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-analyze">
+        <div class="analyze-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>工单分析</h3>
+              <select id="modelSelect" class="select small">
+                <option value="textcnn">TextCNN</option>
+                <option value="bilstm">BiLSTM</option>
+              </select>
+            </div>
+            <textarea id="analyzeInput" class="textarea" placeholder="粘贴工单内容，例如：我的订单ORD202688888还没发货，请帮我催一下。"></textarea>
+            <div class="chip-row" id="sampleRow"></div>
+            <button class="primary-button" id="analyzeBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              开始分析
+            </button>
+            <div class="divider"></div>
+            <label class="upload-zone" for="batchFile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>批量分析 CSV</span>
+              <input type="file" id="batchFile" accept=".csv" hidden>
+            </label>
+          </div>
+          <div class="panel result-panel" id="resultPanel">
+            <div class="empty-state" id="resultEmpty">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+              <span>分析结果将在这里展示</span>
+            </div>
+            <div id="resultBody" hidden></div>
+          </div>
+        </div>
+        <div class="panel" id="batchPanel" hidden>
+          <div class="panel-head">
+            <h3>批量分析结果</h3>
+            <span class="panel-hint" id="batchSummary"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>原文</th><th>预测类别</th><th>置信度</th><th>情感</th><th>实体</th></tr></thead>
+              <tbody id="batchTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-qa">
+        <div class="qa-layout">
+          <div class="panel chat-panel">
+            <div class="chat-head">
+              <h3>智能客服问答</h3>
+              <span class="badge">FAQ 检索</span>
+            </div>
+            <div class="chat-body" id="chatBody"></div>
+            <div class="quick-row" id="quickRow"></div>
+            <div class="chat-input-row">
+              <input id="qaInput" class="text-input" placeholder="输入你的问题">
+              <button class="primary-button square" id="qaSend" aria-label="发送">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-8-6 16-2.5-6.5L4 12Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="qa-side">
+            <div class="panel">
+              <div class="panel-head"><h3>答案溯源</h3><span class="panel-hint">知识库段落</span></div>
+              <div id="knowledgeCard" class="qa-card empty"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>相关问题</h3><span class="panel-hint">FAQ 命中</span></div>
+              <div id="relatedCard" class="qa-card empty"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-customer-submit">
+        <div class="submit-center">
+          <div class="panel submit-panel">
+            <div class="panel-head">
+              <h3>提交工单</h3>
+              <span class="panel-hint">我们会尽快为你处理</span>
+            </div>
+            <textarea id="customerTicketText" class="textarea" placeholder="请描述你遇到的问题，例如：我的订单还没发货，需要帮助。"></textarea>
+            <button class="primary-button" id="customerTicketSubmit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              提交工单
+            </button>
+            <div id="customerSubmitResult" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-customer-tickets">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>我的工单</h3>
+            <span class="panel-hint" id="myTicketCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>编号</th><th>问题内容</th><th>提交时间</th><th>处理进度</th><th>操作</th></tr></thead>
+              <tbody id="myTicketTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-handling">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>工单处理</h3>
+            <span class="panel-hint" id="handlingCount"></span>
+          </div>
+          <div class="form-row">
+            <input id="handlingSearch" class="text-input grow" placeholder="订单号 / 关键词">
+            <button class="secondary-button" id="handlingSearchBtn">查找</button>
+            <button class="text-button" id="handlingSearchClear">显示全部</button>
+          </div>
+          <div class="pagination" id="handlingPagination"></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>编号</th><th>工单内容</th><th>类别</th><th>优先级</th><th>部门</th><th>来源</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="handlingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-manage">
+        <div class="tab-bar">
+          <button class="tab active" data-tab="tickets">工单数据</button>
+          <button class="tab" data-tab="faq">FAQ 知识库</button>
+          <button class="tab" data-tab="model">模型训练</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-tickets">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>工单数据集</h3>
+              <span class="panel-hint" id="ticketCount"></span>
+            </div>
+            <div class="form-row">
+              <input id="ticketText" class="text-input grow" placeholder="新增工单内容">
+              <select id="ticketCategory" class="select">
+                <option>咨询</option><option>投诉</option><option>报修</option>
+                <option>售后</option><option>建议</option><option>催单</option>
+              </select>
+              <select id="ticketSource" class="select">
+                <option>在线客服</option><option>电话客服</option>
+                <option>邮件</option><option>App反馈</option>
+              </select>
+              <button class="secondary-button" id="ticketAdd">新增工单</button>
+            </div>
+            <div class="form-row">
+              <input id="ticketSearch" class="text-input grow" placeholder="订单号 / 关键词">
+              <button class="secondary-button" id="ticketSearchBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                查找
+              </button>
+              <button class="text-button" id="ticketSearchClear">显示全部</button>
+              <button class="text-button" id="ticketExport">导出 CSV</button>
+              <button class="text-button" id="ticketImport">导入 CSV</button>
+              <input type="file" id="ticketImportFile" accept=".csv" hidden>
+            </div>
+            <div class="pagination" id="ticketPagination"></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>编号</th><th>内容</th><th>类别</th><th>情感</th><th>来源</th><th>日期</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="ticketTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-faq">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>FAQ 知识库</h3>
+              <span class="panel-hint">用于检索问答</span>
+            </div>
+            <div class="faq-form">
+              <input id="faqQuestion" class="text-input" placeholder="问题">
+              <input id="faqAnswer" class="text-input" placeholder="答案">
+              <input id="faqCategory" class="text-input small-input" placeholder="分类">
+              <button class="secondary-button" id="faqAdd">新增 FAQ</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>编号</th><th>问题</th><th>分类</th><th>来源</th><th>操作</th></tr></thead>
+                <tbody id="faqTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-model">
+          <div class="model-grid" id="modelGrid"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>训练损失曲线</h3>
+              <span class="panel-hint">最近一次训练</span>
+            </div>
+            <div class="chart-box tall"><canvas id="lossChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="view login-view active" id="view-login">
+    <div class="login-screen">
+      <div class="login-shell">
+        <div class="login-intro">
+          <div class="login-intro-brand">
+            <div class="brand-logo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12a2 2 0 0 1 1.6.8l1.2 1.7h2.7A2.5 2.5 0 0 1 20 8v8.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-11Z"/><path d="M7 8h7M7 12h7M7 16h4"/></svg>
+            </div>
+            <div>
+              <div class="brand-title">灵犀智服</div>
+              <div class="brand-sub">智能工单客服平台</div>
+            </div>
+          </div>
+          <h1>让客服更聪明，让服务更高效</h1>
+          <p>面向企业与客户的智能工单客服平台，用自然语言处理技术打通工单分类、信息抽取、智能问答与服务闭环。</p>
+          <ul class="login-features">
+            <li>AI 工单自动分类与实体抽取</li>
+            <li>FAQ 检索问答与答案溯源</li>
+            <li>客户 / 客服双入口与数据看板</li>
+          </ul>
+        </div>
+        <div class="login-card">
+          <div class="login-brand">
+            <h2>欢迎回来</h2>
+            <span class="login-sub">登录后自动进入对应工作台</span>
+          </div>
+          <input id="loginUsername" class="text-input" placeholder="账号">
+          <input id="loginPassword" class="text-input" type="password" placeholder="密码">
+          <button class="primary-button" id="loginBtn">登录</button>
+          <div class="auth-switch"><button class="auth-link" id="forgotBtn">忘记密码？</button></div>
+          <div class="forgot-card" id="forgotPanel" hidden>
+            <input id="resetUsername" class="text-input" placeholder="账号">
+            <input id="resetQuestion" class="text-input" placeholder="密保问题将自动带出" readonly>
+            <input id="resetAnswer" class="text-input" placeholder="密保答案">
+            <input id="resetNewPassword" class="text-input" type="password" placeholder="新密码（至少 6 位）">
+            <button class="secondary-button wide" id="resetBtn">重置密码</button>
+            <div class="auth-switch"><button class="auth-link" id="backLoginBtn">返回登录</button></div>
+          </div>
+          <div class="demo-row">
+            <button class="chip" data-demo="customer1">客户演示账号</button>
+            <button class="chip" data-demo="agent1">客服演示账号</button>
+            <button class="chip" data-demo="admin">管理员演示账号</button>
+          </div>
+          <div class="divider"></div>
+          <div class="auth-switch">还没有账号？<button class="auth-link" id="goRegisterBtn">注册账号</button></div>
+          <div class="login-error" id="loginError" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view login-view" id="view-register">
+    <div class="login-screen">
+      <div class="login-shell register-shell">
+        <div class="login-intro">
+          <div class="login-intro-brand">
+            <div class="brand-logo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12a2 2 0 0 1 1.6.8l1.2 1.7h2.7A2.5 2.5 0 0 1 20 8v8.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-11Z"/><path d="M7 8h7M7 12h7M7 16h4"/></svg>
+            </div>
+            <div>
+              <div class="brand-title">灵犀智服</div>
+              <div class="brand-sub">注册新账号</div>
+            </div>
+          </div>
+          <h1>选择你的身份</h1>
+          <p>客户账号用于提交工单、智能问答和查看进度；客服账号用于处理工单、维护知识库和查看数据看板。</p>
+          <ul class="login-features">
+            <li>密保问题可自定义</li>
+            <li>客服注册需要注册密钥</li>
+            <li>注册成功后自动登录</li>
+          </ul>
+        </div>
+        <div class="login-card">
+          <div class="login-brand">
+            <h2>注册账号</h2>
+            <span class="login-sub">选择身份并填写信息</span>
+          </div>
+          <div class="login-tabs">
+            <button class="login-tab active" data-reg-role="customer">客户注册</button>
+            <button class="login-tab" data-reg-role="agent">客服注册</button>
+            <button class="login-tab" data-reg-role="admin">管理员注册</button>
+          </div>
+          <input id="regName" class="text-input" placeholder="姓名">
+          <input id="regUsername" class="text-input" placeholder="账号（3-20 个字符）">
+          <input id="regPassword" class="text-input" type="password" placeholder="密码（至少 6 位）">
+          <input id="regPassword2" class="text-input" type="password" placeholder="确认密码">
+          <input id="regSecurityQuestion" class="text-input" placeholder="自定义密保问题，例如：我最好的朋友是谁？">
+          <input id="regSecurityAnswer" class="text-input" placeholder="密保答案">
+          <div id="roleKeyRow" hidden>
+            <input id="regRoleKey" class="text-input" placeholder="注册密钥">
+          </div>
+          <div id="agentCategoryRow" hidden>
+            <select id="regAgentCategory" class="select wide-select">
+              <option value="">选择负责分类</option>
+              <option>咨询</option>
+              <option>投诉</option>
+              <option>报修</option>
+              <option>售后</option>
+              <option>建议</option>
+              <option>催单</option>
+            </select>
+          </div>
+          <button class="primary-button" id="registerBtn">注册并登录</button>
+          <div class="auth-switch">已有账号？<button class="auth-link" id="backToLoginBtn">返回登录</button></div>
+          <div class="login-error" id="registerError" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="ticketModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">工单详情</h3>
+        <button class="icon-button" id="modalClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

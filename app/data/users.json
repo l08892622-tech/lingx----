@@ -1,0 +1,112 @@
+[
+  {
+    "username": "customer1",
+    "salt": "25292960c9f13e7c",
+    "password": "d319ab86f74d1ea485e16e794c5d596281aa664af371b834b1099348031a29b8",
+    "role": "customer",
+    "name": "客户小王",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花",
+    "category": ""
+  },
+  {
+    "username": "agent1",
+    "salt": "68075a76907e28b1",
+    "password": "1c420c69e2033657133372c0bf2cd07d709be12e0de85d53b2a4c0131d10e494",
+    "role": "agent",
+    "name": "客服小李",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花",
+    "category": "咨询"
+  },
+  {
+    "username": "201",
+    "salt": "65f2ea035fa12e06",
+    "password": "7729537813f36d06347ffcb70073ea19186881bb4ea2fbb1b89c4e54dedf262a",
+    "role": "customer",
+    "name": "李锦",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花",
+    "category": ""
+  },
+  {
+    "username": "319",
+    "salt": "d9543e7cb1ad9e1a",
+    "password": "8bfe56c7babe93a9bd4c6f34e4f1d3069343f71d45dbc549540cbe67d3cc8a50",
+    "role": "agent",
+    "name": "li",
+    "security_question": "nb",
+    "security_answer": "666",
+    "category": ""
+  },
+  {
+    "username": "320",
+    "salt": "777691357e1120ea",
+    "password": "b1c765d130441f51ad91f9467c6b51427225df4e2db3b076d7874934e6c1b154",
+    "role": "customer",
+    "name": "li1",
+    "security_question": "nb",
+    "security_answer": "666",
+    "category": ""
+  },
+  {
+    "username": "agent2",
+    "salt": "65dde6de22c2d7b2",
+    "password": "eec48fd91ebafe74345980e4d7749db8cffffe0dda95b648555437767123b770",
+    "role": "agent",
+    "name": "客服王芳",
+    "category": "投诉",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花"
+  },
+  {
+    "username": "agent3",
+    "salt": "3b3ea1481d001e6d",
+    "password": "83f85f27303891ef6da67eb48873f6f7efc6b4ba3285823a513bd5a70fa9f29e",
+    "role": "agent",
+    "name": "客服陈伟",
+    "category": "报修",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花"
+  },
+  {
+    "username": "agent4",
+    "salt": "1ad4c785c0ab6590",
+    "password": "478d3a8cd5ee9efacbacf1b9de519f37b23d40c6c6b769e0c0ff1107b2e317c1",
+    "role": "agent",
+    "name": "客服刘敏",
+    "category": "售后",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花"
+  },
+  {
+    "username": "agent5",
+    "salt": "1f1d19d5a40630ec",
+    "password": "88cc83fe91d3f4d77e8b568af9260144884bbe4120f7dd817ba54141a720417b",
+    "role": "agent",
+    "name": "客服赵静",
+    "category": "建议",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花"
+  },
+  {
+    "username": "agent6",
+    "salt": "62c059dfbef8dc6d",
+    "password": "abd66301de6db9b98dc77d6832312bb5c31d00f60646b2780453e49e1b917994",
+    "role": "agent",
+    "name": "客服孙强",
+    "category": "催单",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花"
+  },
+  {
+    "username": "admin",
+    "salt": "b51f686394db779c",
+    "password": "4e33a40b7109c1d4ba31672f8497349d704d1cf7d25e5f9610e1b0bba609f5f3",
+    "role": "admin",
+    "name": "系统管理员",
+    "category": "",
+    "security_question": "我的宠物名字是？",
+    "security_answer": "小花"
+  }
+]
